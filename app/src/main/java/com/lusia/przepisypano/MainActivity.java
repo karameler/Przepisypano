@@ -1,6 +1,12 @@
 package com.lusia.przepisypano;
 
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+    ListView listviewkategorie;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +26,16 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+        });
+        listviewkategorie = findViewById(R.id.listviewkategorie);
+        listviewkategorie.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                view.setBackgroundColor(Color.WHITE);
+                Toast.makeText(MainActivity.this, "kliknięto element" +i, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this,listaprzepisowActivity.class);
+                startActivity(intent);
+            }
         });
     }
 }
